@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasil TKA SD Negeri Pajang 2</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f1f5f9;
+}
+
+.header{
+background:linear-gradient(135deg,#005baa,#0088ff);
+color:white;
+text-align:center;
+padding:30px 20px;
+box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+.header img{
+width:140px;
+background:white;
+padding:8px;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+margin-bottom:15px;
+}
+
+.container{
+max-width:800px;
+margin:25px auto;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+.info{
+background:#e8f3ff;
+padding:15px;
+border-left:5px solid #005baa;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:12px;
+border:none;
+border-radius:8px;
+background:#005baa;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#004080;
+}
+
+#hasil{
+display:none;
+margin-top:20px;
+}
+
+.card{
+border:1px solid #ddd;
+border-radius:10px;
+padding:20px;
+background:#fafafa;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+.status{
+font-weight:bold;
+color:#005baa;
+}
+
+.footer{
+text-align:center;
+padding:25px;
+color:#666;
+}
+
+@media print{
+.login,
+button,
+.footer{
+display:none;
+}
+#hasil{
+display:block!important;
+}
+body{
+background:white;
+}
+.container{
+box-shadow:none;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+
+<img src="logo.png" alt="Logo SD Negeri Pajang 2">
+
+<h1>HASIL TES KEMAMPUAN AKADEMIK</h1>
+<h2>SD NEGERI PAJANG 2</h2>
+<p>Tahun Pelajaran 2025/2026</p>
+
+</div>
+
+<div class="container">
+
+<div class="info">
+Silakan login menggunakan:
+<br><br>
+<b>Username :</b> NISN<br>
+<b>Password :</b> Tanggal Lahir (DDMMYYYY)
+</div>
+
+<div class="login">
+
+<input id="nisn" placeholder="Masukkan NISN">
+
+<input id="password"
+placeholder="Password (DDMMYYYY)">
+
+<button onclick="login()">
+Lihat Hasil
+</button>
+
+</div>
+
+<div id="hasil">
+
+<div class="card">
+
+<h2 style="text-align:center;margin-bottom:20px;">
+HASIL TKA
+</h2>
+
+<table>
+
+<tr>
+<td>Nama</td>
+<td id="nama"></td>
+</tr>
+
+<tr>
+<td>NISN</td>
+<td id="nisn2"></td>
+</tr>
+
+<tr>
+<td>Nilai Matematika</td>
+<td id="mat"></td>
+</tr>
+
+<tr>
+<td>Nilai Bahasa Indonesia</td>
+<td id="indo"></td>
+</tr>
+
+<tr>
+<td>Nilai Akhir</td>
+<td id="akhir"></td>
+</tr>
+
+<tr>
+<td>Status</td>
+<td class="status" id="status"></td>
+</tr>
+
+</table>
+
+<button onclick="window.print()">
+🖨️ Cetak Hasil
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+<b>SD Negeri Pajang 2</b><br>
+Berprestasi dan Berkarakter
+</div>
+
+<script>
+
+const DATA = [
+
+{nisn:"0132730682",password:"24052013",nama:"MUHAMMAD FADHIL ABBASY",mat:"36,67",indo:"76,67",akhir:"56,67",status:"Memadai"},
+{nisn:"0134401382",password:"16122013",nama:"DEYAN HASAN NUR FAUZI",mat:"50,00",indo:"73,33",akhir:"61,67",status:"Memadai"},
+{nisn:"0127096795",password:"25102012",nama:"DEVA AKBAR KURNIAWAN",mat:"46,67",indo:"66,67",akhir:"56,67",status:"Memadai"},
+{nisn:"0133915148",password:"28102013",nama:"FARA AYUNDA DEVI",mat:"63,33",indo:"70,00",akhir:"66,67",status:"Memadai"},
+{nisn:"0143856317",password:"18072013",nama:"CITRA JULIA RAMADHANI",mat:"43,33",indo:"76,67",akhir:"60,00",status:"Memadai"},
+{nisn:"0139325189",password:"04122013",nama:"MUHAMMAD FAHRI DESTIAN",mat:"50,00",indo:"76,67",akhir:"63,34",status:"Memadai"},
+{nisn:"0139284070",password:"27102013",nama:"FRANSRESI SAID NUGROHO",mat:"40,00",indo:"80,00",akhir:"60,00",status:"Memadai"},
+{nisn:"0131742462",password:"12032013",nama:"ISABELLA BEATRICE CHRISTIANI",mat:"50,00",indo:"53,33",akhir:"51,67",status:"Memadai"},
+{nisn:"0143345653",password:"02012014",nama:"LISDAN ALDEA MUSTIKA PUTRI",mat:"76,67",indo:"86,67",akhir:"81,67",status:"Baik"},
+{nisn:"0138089095",password:"03122013",nama:"EVELYN IVANNA",mat:"60,00",indo:"86,67",akhir:"73,34",status:"Baik"},
+{nisn:"0128467159",password:"16122012",nama:"NEO BAGUS ARDIAN",mat:"46,67",indo:"83,33",akhir:"65,00",status:"Memadai"},
+{nisn:"3139037112",password:"23042013",nama:"RAFAEL APRILIANTO PUTRA",mat:"60,00",indo:"56,67",akhir:"58,34",status:"Memadai"}
+
+];
+
+function login(){
+
+let nisn=document.getElementById("nisn").value.trim();
+let password=document.getElementById("password").value.trim();
+
+let siswa=DATA.find(
+s=>s.nisn===nisn && s.password===password
+);
+
+if(!siswa){
+alert("NISN atau Password salah!");
+return;
+}
+
+document.getElementById("hasil").style.display="block";
+
+document.getElementById("nama").innerText=siswa.nama;
+document.getElementById("nisn2").innerText=siswa.nisn;
+document.getElementById("mat").innerText=siswa.mat;
+document.getElementById("indo").innerText=siswa.indo;
+document.getElementById("akhir").innerText=siswa.akhir;
+document.getElementById("status").innerText=siswa.status;
+
+}
+
+</script>
+
+</body>
+</html>
+```
